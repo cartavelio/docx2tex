@@ -14,7 +14,7 @@ git clone https://github.com/transpect/docx2tex --recursive
 ```
 
 ## requirements
-* Java 1.7 up to 1.15 (more recent versions not yet tested). Java 11 has a bug with file URIs, it should be avoided. Java 13 is safe again.
+* Java (previously tested with versions 1.7 through 1.15; see the [regression checks](tests/README.md) for the CI runtime). Java 11 has a bug with file URIs, it should be avoided. Java 13 is safe again.
 * works on Windows, Linux and Mac OS X
 
 ## run docx2tex
