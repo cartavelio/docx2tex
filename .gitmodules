@@ -6,7 +6,7 @@
 	url = https://github.com/transpect/xproc-util
 [submodule "docx2hub"]
 	path = docx2hub
-	url = https://github.com/transpect/docx2hub
+	url = https://github.com/cartavelio/docx2hub
 [submodule "evolve-hub"]
 	path = evolve-hub
 	url = https://github.com/transpect/evolve-hub
