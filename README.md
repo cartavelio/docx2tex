@@ -14,7 +14,7 @@ git clone https://github.com/transpect/docx2tex --recursive
 ```
 
 ## requirements
-* Java 1.7 up to 1.15 (more recent versions not yet tested). Java 11 has a bug with file URIs, it should be avoided. Java 13 is safe again.
+* Java (previously tested with versions 1.7 through 1.15; see the [regression checks](tests/README.md) for the CI runtime). Java 11 has a bug with file URIs, it should be avoided. Java 13 is safe again.
 * works on Windows, Linux and Mac OS X
 
 ## run docx2tex
@@ -60,7 +60,7 @@ calabash\calabash.bat -o result=myfile.tex -o hub=myfile.xml xpl/docx2tex.xpl do
 
 The [docx2tex pipeline](https://github.com/transpect/docx2tex/blob/master/xpl/docx2tex.xpl) consists of 3 macroscopic steps:
 
-* [docx2hub](https://github.com/transpect/docx2hub). This step is hardly configurable. It transforms a docx file to a [Hub XML](https://github.com/le-tex/Hub) representation.
+* [docx2hub](docx2hub). This step is hardly configurable. It transforms a docx file to a [Hub XML](https://github.com/le-tex/Hub) representation.
 * [evolve-hub](https://github.com/transpect/evolve-hub/). This is a bag of XSLT modes that, among other things, transform paragraphs with list markers and hanging indentation to proper nested lists, create a nested section hierarchy, group images with their figure titles, etc. Only some of the modes are used by docx2tex, orchestrated by [evolve-hub.xpl](https://github.com/transpect/docx2tex/blob/master/xpl/evolve-hub.xpl) and configured in detail by [evolve-hub-driver.xsl](https://github.com/transpect/docx2tex/blob/master/xsl/evolve-hub-driver.xsl).
 * [xml2tex](https://github.com/transpect/xml2tex)
 
