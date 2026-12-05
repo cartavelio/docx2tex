@@ -23,9 +23,13 @@ jobs:
           java-version: '17'
       - name: Convert synthetic notes and equations through d2t
         run: bash tests/run-notes.sh "$RUNNER_TEMP/notes-results"
+      - name: Check isolated default mapping math colors
+        run: python3 tests/check_math_colors.py --output "$RUNNER_TEMP/math-color-results"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: notes-results
-          path: ${{ runner.temp }}/notes-results
+          path: |
+            ${{ runner.temp }}/notes-results
+            ${{ runner.temp }}/math-color-results
           if-no-files-found: ignore
