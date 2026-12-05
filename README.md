@@ -8,10 +8,15 @@ Converts Microsoft Word's DOCX to LaTeX. Developed by [le-tex](https://www.le-te
 ### download the latest release
 Download the latest [docx2tex release](https://github.com/transpect/docx2tex/releases)
 
-…or get source via Git. Please note that you have to add the `--recursive` option in order to clone docx2hub with submodules.
+For this maintained fork and its pinned dependencies, install from Git in a fresh directory:
 ```
-git clone https://github.com/transpect/docx2tex --recursive
+git clone --recursive https://github.com/cartavelio/docx2tex.git
+git -C docx2tex submodule status --recursive
 ```
+Every module status line should begin with a space, indicating that the checked-out
+revision matches its gitlink. An upstream release archive is a separate distribution;
+converting with one does not verify this fork's recursive Git installation. See the
+[regression checks](tests/README.md) to test the installed wrapper.
 
 ## requirements
 * Java (previously tested with versions 1.7 through 1.15; see the [regression checks](tests/README.md) for the CI runtime). Java 11 has a bug with file URIs, it should be avoided. Java 13 is safe again.
