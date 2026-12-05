@@ -31,9 +31,14 @@
                                           or parent::*[@native-name eq 'Hyperlink'])],
                          for $mml2tex-color in (
                                         for $mml2tex-snippet in //processing-instruction('mml2tex')/tokenize(., '\\textcolor') 
-                                        return replace($mml2tex-snippet, '\{([-a-z0-9]+?)\}.*$', '$1', 'i')
+                                        return replace($mml2tex-snippet,
+                                                       '^\{([-a-z0-9#]+)\}.*$', '$1', 'is')
                                         )[not(position() eq 1)]
-                         return if(starts-with($mml2tex-color, '#')) then $mml2tex-color else tr:color-keyword-to-hex-rgb($mml2tex-color)
+                         return if (starts-with($mml2tex-color, '#'))
+                                then $mml2tex-color
+                                else if (matches($mml2tex-color, '^color-[0-9a-f]{6}$', 'i'))
+                                then concat('#', substring-after($mml2tex-color, 'color-'))
+                                else tr:color-keyword-to-hex-rgb($mml2tex-color)
                          )"/>
   <xsl:variable name="langs" select="distinct-values(//@xml:lang)" as="xs:string*"/>
   
