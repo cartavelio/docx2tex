@@ -17,7 +17,6 @@ y
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mapping", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
@@ -34,7 +33,7 @@ def main() -> None:
         f"-Dxml.catalog.files={root}/xmlcatalog/catalog.xml",
         "net.sf.saxon.Transform", "-r:org.xmlresolver.Resolver",
     ]
-    mapping = args.mapping.resolve() if args.mapping else root / "conf/conf.xml"
+    mapping = root / "conf/conf.xml"
     commands = [
         ("load", ["bash", str(root / "calabash/calabash.sh"), "-o",
                   f"result={output}/loaded.xml", str(root / "xml2tex/xpl/load-config.xpl"),
