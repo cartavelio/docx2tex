@@ -5,8 +5,8 @@ Converts Microsoft Word's DOCX to LaTeX. Developed by [le-tex](https://www.le-te
 
 ## get docx2tex
 
-### download the latest release
-Download the latest [docx2tex release](https://github.com/transpect/docx2tex/releases)
+### download an upstream release
+Download the latest [upstream docx2tex release](https://github.com/transpect/docx2tex/releases)
 
 For this maintained fork and its pinned dependencies, install from Git in a fresh directory:
 ```
@@ -66,8 +66,8 @@ calabash\calabash.bat -o result=myfile.tex -o hub=myfile.xml xpl/docx2tex.xpl do
 The [docx2tex pipeline](https://github.com/transpect/docx2tex/blob/master/xpl/docx2tex.xpl) consists of 3 macroscopic steps:
 
 * [docx2hub](docx2hub). This step is hardly configurable. It transforms a docx file to a [Hub XML](https://github.com/le-tex/Hub) representation.
-* [evolve-hub](https://github.com/transpect/evolve-hub/). This is a bag of XSLT modes that, among other things, transform paragraphs with list markers and hanging indentation to proper nested lists, create a nested section hierarchy, group images with their figure titles, etc. Only some of the modes are used by docx2tex, orchestrated by [evolve-hub.xpl](https://github.com/transpect/docx2tex/blob/master/xpl/evolve-hub.xpl) and configured in detail by [evolve-hub-driver.xsl](https://github.com/transpect/docx2tex/blob/master/xsl/evolve-hub-driver.xsl).
-* [xml2tex](https://github.com/transpect/xml2tex)
+* [evolve-hub](evolve-hub). This is a bag of XSLT modes that, among other things, transform paragraphs with list markers and hanging indentation to proper nested lists, create a nested section hierarchy, group images with their figure titles, etc. Only some of the modes are used by docx2tex, orchestrated by [evolve-hub.xpl](https://github.com/transpect/docx2tex/blob/master/xpl/evolve-hub.xpl) and configured in detail by [evolve-hub-driver.xsl](https://github.com/transpect/docx2tex/blob/master/xsl/evolve-hub-driver.xsl).
+* [xml2tex](xml2tex)
 
 There are five  major hooks for adding your own processing: CSV or xml2tex configuration; XSLT that is applied between evolve-hub and xml2tex; XSLT that modifies what happens in evolve-hub; fontmaps.
 
@@ -103,7 +103,7 @@ docx2tex can also be configured by means of an xml2tex configuration file. docx2
 
 The configuration in conf/conf.xml is used by default and works with the styles defined in Microsoft Word's normal.dot. If you want to configure docx2tex for other styles, you can edit this file or pass a custom configuration file with the `conf` option.
 
-Learn how to edit this file [here](https://github.com/transpect/xml2tex).
+Learn how to edit this file in the [pinned xml2tex documentation](xml2tex).
 
 ### XSLT between evolve-hub and xml2tex
 
@@ -115,7 +115,7 @@ In case you need to influence what evolve-hub does, you can provide a custom sty
 
 ### fontmaps
 
-The docx conversion supports individual fontmaps for mapping non-unicode characters to unicode. Please note that this is just needed for fonts that are not unicode-compatible. If you want to map characters from Unicode to LaTeX, please use the character map in the [xml2tex configuration](https://github.com/transpect/xml2tex) instead.
+The docx conversion supports individual fontmaps for mapping non-unicode characters to unicode. Please note that this is just needed for fonts that are not unicode-compatible. If you want to map characters from Unicode to LaTeX, please use the character map in the [xml2tex configuration](xml2tex) instead.
 
 Please find further documentation on how to create a fontmap [here](https://github.com/transpect/fontmaps/blob/master/README.md).
 
