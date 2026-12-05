@@ -9,10 +9,10 @@
 	url = https://github.com/cartavelio/docx2hub
 [submodule "evolve-hub"]
 	path = evolve-hub
-	url = https://github.com/transpect/evolve-hub
+	url = https://github.com/cartavelio/evolve-hub
 [submodule "xml2tex"]
 	path = xml2tex
-	url = https://github.com/transpect/xml2tex
+	url = https://github.com/cartavelio/xml2tex
 [submodule "mml2tex"]
 	path = mml2tex
 	url = https://github.com/transpect/mml2tex
